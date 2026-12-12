@@ -85,8 +85,9 @@ python3 -m http.server 8000
 ## Note on paper PDFs
 
 Publications link **only to published URLs**: ACM DL, IEEE Xplore, USENIX, arXiv,
-doi.org, ScholarBank, and the journal site. The site hosts no paper PDFs of its own. Work
+doi.org, ScholarBank, the journal site, and the GitHub repository that a paper cites as its
+replication package. The site hosts no paper PDFs of its own. Work
 under review carries no link, because there is nothing published to link to.
 
-Copies previously hosted under `/papers/` and `/projects/` have been removed. Those URLs
-now 404; if any turn out to matter, add small HTML redirect stubs at the old paths.
+Copies previously hosted under `/papers/` and `/projects/` have been removed. `/404.html`
+sends old links to the home page.

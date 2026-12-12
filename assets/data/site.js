@@ -81,7 +81,7 @@ const SITE = {
     { title: "Automated repair with guarantees",
       body: "Reporting a flaw leaves the repair work to someone else. An unchecked patch is only a second guess. I am interested in what a repair should have to prove about itself before anyone deploys it." },
     { title: "Compliance by construction",
-      body: "Regulators usually learn about a violation only after it has settled. If the rules are written in machine-readable form, a system may check them while the transaction is still deciding whether to run." }
+      body: "Regulators usually learn about a violation only after it has settled. If the rules exist in machine-readable form, a system may check them before the transaction runs." }
   ],
 
   /* ---------------------------------------------------------------- */
@@ -112,52 +112,6 @@ const SITE = {
   /* type: conference | journal | review | preprint | thesis           */
   publications: [
     {
-      type: "review", year: 2026, selected: true,
-      title: "TxBench: Verifying Public Incident Data to Benchmark Smart-Contract Attack Detectors",
-      authors: ["Tamer Abdelaziz", "Karim Ali"],
-      venue: "Under review, MSR 2027 (Data and Tool Showcase Track)", venueShort: "Under review",
-      note: "Detectors of attack transactions are evaluated on the transactions that public incident databases cite, and the databases never check those citations against execution. TxBench performs that check and pairs the verified attacks with legitimate transactions that perform the same operations. Researchers can then compare detectors on shared, verified ground truth.",
-      links: [
-        { label: "arXiv",  href: "https://arxiv.org/abs/2611.04411" },
-        { label: "Dataset", href: "https://doi.org/10.5281/zenodo.23758032" }
-      ],
-      bibtex:
-`@unpublished{abdelaziz2027txbench,
-  author = {Tamer Abdelaziz and Karim Ali},
-  title  = {{TxBench}: Verifying Public Incident Data to Benchmark Smart-Contract Attack Detectors},
-  year   = {2026},
-  note   = {Under review; arXiv:2611.04411}
-}`
-    },
-    {
-      type: "review", year: 2026, selected: true,
-      title: "Contract-Enforced Security Authorization: Stopping DeFi Exploits Before They Execute",
-      authors: ["Tamer Abdelaziz", "Karim Ali"],
-      venue: "Under review", venueShort: "Under review",
-      note: "Makes a smart contract enforce a detector's verdict. By default, every state-changing function of a protected contract requires an approval. An off-chain gatekeeper simulates a transaction, has a detector judge it, and signs an approval bound to exactly the calls it judged. The contract checks the approval on chain. Therefore, a refused attack reverts however the attacker sends it.",
-      links: [], bibtex:
-`@unpublished{abdelaziz2026saf,
-  author = {Tamer Abdelaziz and Karim Ali},
-  title  = {Contract-Enforced Security Authorization: Stopping DeFi Exploits Before They Execute},
-  year   = {2026},
-  note   = {Under review}
-}`
-    },
-    {
-      type: "review", year: 2026, selected: true,
-      title: "TxSentinel: Protocol-Agnostic Exploit Detection on EVM Blockchains",
-      authors: ["Tamer Abdelaziz", "Karim Ali"],
-      venue: "Under review", venueShort: "Under review",
-      note: "Judges a transaction from the trace of that transaction alone. TxSentinel needs no advance knowledge of the contract and assumes no catalog of attack types. Therefore, a contract deployed yesterday is as readable as an established one. One model covers seven EVM chains.",
-      links: [], bibtex:
-`@unpublished{abdelaziz2026txsentinel,
-  author = {Tamer Abdelaziz and Karim Ali},
-  title  = {TxSentinel: Protocol-Agnostic Exploit Detection on {EVM} Blockchains},
-  year   = {2026},
-  note   = {Under review}
-}`
-    },
-    {
       type: "conference", year: 2026, selected: true,
       title: "Where Do Smart Contract Security Analyzers Fall Short?",
       authors: ["Tamer Abdelaziz", "Salma Alsaghir", "Karim Ali"],
@@ -167,7 +121,8 @@ const SITE = {
       links: [
         { label: "ACM DL", href: "https://dl.acm.org/doi/10.1145/3793302.3793338" },
         { label: "arXiv",  href: "https://arxiv.org/abs/2603.00890" },
-        { label: "Conference", href: "https://2026.msrconf.org/details/msr-2026-technical-papers/5/Where-Do-Smart-Contract-Security-Analyzers-Fall-Short-" }
+        { label: "Conference", href: "https://2026.msrconf.org/details/msr-2026-technical-papers/5/Where-Do-Smart-Contract-Security-Analyzers-Fall-Short-" },
+        { label: "Replication package", href: "https://github.com/blockchain-security-artifacts/sc-developer-study-1" }
       ],
       bibtex:
 `@inproceedings{abdelaziz2026analyzers,
@@ -194,50 +149,12 @@ const SITE = {
 }`
     },
     {
-      type: "preprint", year: 2026, selected: true,
-      title: "What Ethereum Developers Ask For, and Whether They Get It: Ten Years of Ethereum Stack Exchange",
-      authors: ["Tamer Abdelaziz"],
-      venue: "Preprint, arXiv:2610.30829", venueShort: "arXiv",
-      note: "Surveys and interviews record what developers say when asked. Ethereum Stack Exchange records what they ask for unprompted, and whether anyone resolves it. This study labels a decade of questions by topic. Demand concentrates on writing, deploying, and debugging contracts, while security stays a small share, and fewer answered questions now reach an accepted answer.",
-      links: [
-        { label: "arXiv",  href: "https://arxiv.org/abs/2610.30829" },
-        { label: "Replication package", href: "https://doi.org/10.5281/zenodo.23551228" }
-      ],
-      bibtex:
-`@misc{abdelaziz2026ese,
-  author        = {Tamer Abdelaziz},
-  title         = {What {Ethereum} Developers Ask For, and Whether They Get It: Ten Years of {Ethereum} {Stack} {Exchange}},
-  year          = {2026},
-  eprint        = {2610.30829},
-  archivePrefix = {arXiv},
-  primaryClass  = {cs.SE}
-}`
-    },
-    {
-      type: "preprint", year: 2026, selected: true,
-      title: "Smart Contract Security Beyond Detection",
-      authors: ["Tamer Abdelaziz"],
-      venue: "arXiv:2605.09124", venueShort: "arXiv",
-      note: "Frames open research directions as scoped capstone and final-year projects: foundation-model semantics, repair with formal guarantees, adversarial robustness, and real-time exploit detection.",
-      links: [
-        { label: "arXiv", href: "https://arxiv.org/abs/2605.09124" },
-        { label: "PDF",   href: "https://arxiv.org/pdf/2605.09124" }
-      ],
-      bibtex:
-`@misc{abdelaziz2026beyond,
-  author = {Tamer Abdelaziz},
-  title  = {Smart Contract Security Beyond Detection},
-  year   = {2026},
-  note   = {arXiv:2605.09124}
-}`
-    },
-    {
       type: "conference", year: 2023, selected: true,
       title: "Smart Learning to Find Dumb Contracts",
       authors: ["Tamer Abdelaziz", "Aquinas Hobor"],
       venue: "32nd USENIX Security Symposium, pp. 1775–1792",
       venueShort: "USENIX Security 2023",
-      note: "Trains neural networks with a static analyzer as the teacher. The models reproduce its judgments directly from EVM bytecode and answer orders of magnitude faster. The paper releases its datasets and benchmarks publicly.",
+      note: "Trains neural networks with a static analyzer as the teacher. The models reproduce its judgments directly from EVM bytecode, including for contracts without source code, and answer faster than the teacher and every other analyzer the paper compares it with. The paper releases its datasets and benchmarks publicly.",
       links: [
         { label: "USENIX",   href: "https://www.usenix.org/conference/usenixsecurity23/presentation/abdelaziz" },
         { label: "PDF",      href: "https://www.usenix.org/system/files/usenixsecurity23-abdelaziz.pdf" },
@@ -282,13 +199,16 @@ const SITE = {
       bibtex: ""
     },
     {
-      type: "conference", year: 2023,
+      type: "conference", year: 2023, selected: true,
       title: "Schooling to Exploit Foolish Contracts",
       authors: ["Tamer Abdelaziz", "Aquinas Hobor"],
       venue: "5th International Conference on Blockchain Computing and Applications (BCCA 2023), IEEE, pp. 388–395",
       venueShort: "BCCA 2023",
-      note: "Shifts the target from vulnerability to exploitability. A flaw nobody can reach costs nothing, while a reachable one costs everything.",
-      links: [{ label: "IEEE Xplore", href: "https://ieeexplore.ieee.org/document/10338924" }],
+      note: "Moves the question from whether a contract is vulnerable to whether an attacker can exploit the flaw. SCooLS flags the vulnerable function rather than the whole contract, and its exploit generator succeeds against most of the confirmed flaws.",
+      links: [
+        { label: "IEEE Xplore", href: "https://ieeexplore.ieee.org/document/10338924" },
+        { label: "arXiv", href: "https://arxiv.org/abs/2304.10737" }
+      ],
       bibtex:
 `@inproceedings{abdelaziz2023schooling,
   author    = {Tamer Abdelaziz and Aquinas Hobor},
@@ -296,21 +216,6 @@ const SITE = {
   booktitle = {5th International Conference on Blockchain Computing and Applications (BCCA)},
   pages     = {388--395},
   year      = {2023}
-}`
-    },
-    {
-      type: "thesis", year: 2023,
-      title: "Towards Secure Smart Contracts: A Deep Learning Approach for Detecting Security Threats",
-      authors: ["Tamer Abdelaziz"],
-      venue: "Ph.D. Thesis, National University of Singapore · ScholarBank@NUS: 10635/247301", venueShort: "Ph.D. Thesis",
-      note: "Consolidates the deep-learning approach to detecting smart contract security threats that I developed during the doctorate.",
-      links: [{ label: "ScholarBank", href: "https://scholarbank.nus.edu.sg/handle/10635/247301" }],
-      bibtex:
-`@phdthesis{abdelaziz2023thesis,
-  author = {Tamer Abdelaziz},
-  title  = {Towards Secure Smart Contracts: A Deep Learning Approach for Detecting Security Threats},
-  school = {National University of Singapore},
-  year   = {2023}
 }`
     },
     {
@@ -327,6 +232,105 @@ const SITE = {
   journal = {FCAI Informatics Bulletin},
   volume  = {1}, number = {2}, pages = {6--13}, year = {2019}
 }`
+    },
+    {
+      type: "review", year: 2026, selected: true,
+      title: "TxBench: Verifying Public Incident Data to Benchmark Smart-Contract Attack Detectors",
+      authors: ["Tamer Abdelaziz", "Karim Ali"],
+      venue: "Under review, MSR 2027 (Data and Tool Showcase Track)", venueShort: "Under review",
+      note: "Most datasets for attack-transaction detectors copy the transactions that public incident databases cite, and the databases never check those citations against execution. TxBench performs that check and pairs the verified attacks with legitimate transactions that perform the same operations. Researchers can then compare detectors on shared, verified ground truth.",
+      links: [
+        { label: "arXiv",  href: "https://arxiv.org/abs/2611.04411" },
+        { label: "Dataset", href: "https://doi.org/10.5281/zenodo.23758032" }
+      ],
+      bibtex:
+`@unpublished{abdelaziz2027txbench,
+  author = {Tamer Abdelaziz and Karim Ali},
+  title  = {{TxBench}: Verifying Public Incident Data to Benchmark Smart-Contract Attack Detectors},
+  year   = {2026},
+  note   = {Under review; arXiv:2611.04411}
+}`
+    },
+    {
+      type: "review", year: 2026, selected: true,
+      title: "Contract-Enforced Security Authorization: Stopping DeFi Exploits Before They Execute",
+      authors: ["Tamer Abdelaziz", "Karim Ali"],
+      venue: "Under review", venueShort: "Under review",
+      note: "Makes a smart contract enforce a detector's verdict. By default, every state-changing function of a protected contract requires an approval. An off-chain gatekeeper simulates a transaction, has a detector judge it, and signs an approval bound to exactly the calls it judged. The contract checks the approval on chain. Therefore, a refused attack reverts however the attacker sends it.",
+      links: [], bibtex:
+`@unpublished{abdelaziz2026saf,
+  author = {Tamer Abdelaziz and Karim Ali},
+  title  = {Contract-Enforced Security Authorization: Stopping DeFi Exploits Before They Execute},
+  year   = {2026},
+  note   = {Under review}
+}`
+    },
+    {
+      type: "review", year: 2026, selected: true,
+      title: "TxSentinel: Protocol-Agnostic Exploit Detection on EVM Blockchains",
+      authors: ["Tamer Abdelaziz", "Karim Ali"],
+      venue: "Under review", venueShort: "Under review",
+      note: "Judges a transaction from the trace of that transaction alone. TxSentinel needs no advance knowledge of the contract and assumes no catalog of attack types. Therefore, it can judge a transaction on a contract deployed yesterday. One model covers seven EVM chains.",
+      links: [], bibtex:
+`@unpublished{abdelaziz2026txsentinel,
+  author = {Tamer Abdelaziz and Karim Ali},
+  title  = {TxSentinel: Protocol-Agnostic Exploit Detection on {EVM} Blockchains},
+  year   = {2026},
+  note   = {Under review}
+}`
+    },
+    {
+      type: "preprint", year: 2026,
+      title: "What Ethereum Developers Ask For, and Whether They Get It: Ten Years of Ethereum Stack Exchange",
+      authors: ["Tamer Abdelaziz"],
+      venue: "Preprint, arXiv:2610.30829", venueShort: "arXiv",
+      note: "Surveys and interviews record what developers say when asked. Ethereum Stack Exchange records what they ask for unprompted, and whether anyone resolves it. This study labels a decade of questions by topic. Demand concentrates on writing, deploying, and debugging contracts, while security stays a small share, and fewer answered questions now reach an accepted answer.",
+      links: [
+        { label: "arXiv",  href: "https://arxiv.org/abs/2610.30829" },
+        { label: "Replication package", href: "https://doi.org/10.5281/zenodo.23551228" }
+      ],
+      bibtex:
+`@misc{abdelaziz2026ese,
+  author        = {Tamer Abdelaziz},
+  title         = {What {Ethereum} Developers Ask For, and Whether They Get It: Ten Years of {Ethereum} {Stack} {Exchange}},
+  year          = {2026},
+  eprint        = {2610.30829},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE}
+}`
+    },
+    {
+      type: "preprint", year: 2026,
+      title: "Smart Contract Security Beyond Detection",
+      authors: ["Tamer Abdelaziz"],
+      venue: "arXiv:2605.09124", venueShort: "arXiv",
+      note: "Frames open research directions as scoped capstone and final-year projects: foundation-model semantics, repair with formal guarantees, adversarial robustness, and real-time exploit detection.",
+      links: [
+        { label: "arXiv", href: "https://arxiv.org/abs/2605.09124" },
+        { label: "PDF",   href: "https://arxiv.org/pdf/2605.09124" }
+      ],
+      bibtex:
+`@misc{abdelaziz2026beyond,
+  author = {Tamer Abdelaziz},
+  title  = {Smart Contract Security Beyond Detection},
+  year   = {2026},
+  note   = {arXiv:2605.09124}
+}`
+    },
+    {
+      type: "thesis", year: 2023,
+      title: "Towards Secure Smart Contracts: A Deep Learning Approach for Detecting Security Threats",
+      authors: ["Tamer Abdelaziz"],
+      venue: "Ph.D. Thesis, National University of Singapore · ScholarBank@NUS: 10635/247301", venueShort: "Ph.D. Thesis",
+      note: "Consolidates the deep-learning approach to detecting smart contract security threats that I developed during the doctorate.",
+      links: [{ label: "ScholarBank", href: "https://scholarbank.nus.edu.sg/handle/10635/247301" }],
+      bibtex:
+`@phdthesis{abdelaziz2023thesis,
+  author = {Tamer Abdelaziz},
+  title  = {Towards Secure Smart Contracts: A Deep Learning Approach for Detecting Security Threats},
+  school = {National University of Singapore},
+  year   = {2023}
+}`
     }
   ],
 
@@ -336,7 +340,7 @@ const SITE = {
     { role: "Postdoctoral Associate", org: "SANAD Lab, New York University Abu Dhabi", where: "Abu Dhabi, UAE", when: "2024 – Present",
       points: [
         "Research on the security of blockchain ecosystems, with Prof. Karim Ali.",
-        "Built TxLens (IEEE ICBC 2026), TxSentinel, and SAF, and implement them in one service (public launch in preparation).",
+        "Built TxLens (IEEE ICBC 2026), TxSentinel, and SAF; implement TxSentinel and SAF in one service, which keeps the name TxLens (public launch in preparation).",
         "Mentor a Ph.D. student and three undergraduate research assistants; secondary advisor on three or four capstone and graduation projects each year."
       ] },
     { role: "Research Scholar", org: "School of Computing, National University of Singapore", where: "Singapore", when: "2019 – 2023",
@@ -358,7 +362,7 @@ const SITE = {
   /* ---------------------------------------------------------------- */
   teaching: [
     { course: "Research mentoring of Salma Alsaghir, Ph.D. student", org: "NYU Abu Dhabi", when: "2025 \u2013 Present", role: "Day-to-day mentor",
-      body: "I guide her research on the empirical evaluation of smart contract security analyzers, from study design through to writing. She co-authored \u201CWhere Do Smart Contract Security Analyzers Fall Short?\u201D at MSR 2026, and we have a second manuscript under review." },
+      body: "I guide her research on the empirical evaluation of smart contract security analyzers, from study design through to writing. She co-authored \u201CWhere Do Smart Contract Security Analyzers Fall Short?\u201D at MSR 2026, and she has a second manuscript under review." },
     { course: "CS-UH 3260 Static Program Analysis", org: "NYU Abu Dhabi", when: "Spring 2025, Spring 2026", role: "Teaching Assistant",
       body: "Prepared lab materials and practical assignments, in which students work on real-world codebases." },
     { course: "Compiler Design · Programming Languages · Formal Verification · Blockchain Security", org: "National University of Singapore", when: "2019 – 2023", role: "Teaching Assistant",
@@ -381,7 +385,7 @@ const SITE = {
     "Artifact Reviewer, ACM SIGPLAN PLDI 2025",
     "Paper Reviewer, ACM Transactions on Software Engineering and Methodology (TOSEM), 2025",
     "Member, IEEE and ACM",
-    "Open science: public artifacts, datasets, and benchmarks accompany my papers, including the formally evaluated USENIX Security 2023 artifact"
+    "Open science: the USENIX Security 2023 artifact (Available, Functional, and Reproduced badges), the MSR 2026 replication package, the TxBench dataset, and the Stack Exchange replication package are public"
   ],
 
   contact: {

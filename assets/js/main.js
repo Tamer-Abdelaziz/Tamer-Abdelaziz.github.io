@@ -116,11 +116,12 @@
   }), function (t) {
     var b = el("button", t.key === "all" ? "on" : null, esc(t.label));
     b.type = "button";
+    b.setAttribute("aria-pressed", t.key === "all" ? "true" : "false");
     b.setAttribute("data-key", t.key);
     b.addEventListener("click", function () {
       filter = t.key;
       Array.prototype.forEach.call(document.querySelectorAll("#pubFilters button"),
-        function (x) { x.classList.toggle("on", x.getAttribute("data-key") === filter); });
+        function (x) { var on = x.getAttribute("data-key") === filter; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
       renderPubs();
     });
     return b;
@@ -209,7 +210,7 @@
   });
 
   each("#awardList", SITE.awards, function (a) {
-    return el("li", null, "<strong>" + esc(a.year) + "</strong>" +
+    return el("li", null, "<strong>" + esc(a.year) + "</strong> " +
       esc(a.title) + (a.org ? ", " + esc(a.org) : ""));
   });
   each("#serviceList", SITE.service, function (s) {
