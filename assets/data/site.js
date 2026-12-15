@@ -223,7 +223,7 @@ const SITE = {
       title: "Identification and Assessment of Software Design Pattern Violations",
       authors: ["Tamer Abdelaziz", "Aya Sedky Adly", "Bruno Rossi", "Mostafa-Sami M. Mostafa"],
       venue: "FCAI Informatics Bulletin, 1(2):6–13", venueShort: "Informatics Bulletin",
-      note: "Automated identification and assessment of software design pattern violations, from my M.Sc. work at Helwan University.",
+      note: "Automated identification and assessment of software design pattern violations, related to my M.Sc. thesis at Helwan University.",
       links: [{ label: "Journal", href: "https://fcihib.journals.ekb.eg/article_107517.html?lang=en" }],
       bibtex:
 `@article{abdelaziz2019patterns,
@@ -350,7 +350,7 @@ const SITE = {
   ],
 
   education: [
-    { degree: "Ph.D. in Computer Science", org: "National University of Singapore", when: "2019 – 2023",
+    { degree: "Ph.D. in Computer Science", org: "National University of Singapore", when: "2018 – 2024",
       points: ["Advisors: Prof. Aquinas Hobor and Prof. Siau-Cheng Khoo.", "Core thesis work published at USENIX Security 2023."] },
     { degree: "M.Sc. in Computer Science", org: "Helwan University, Cairo, Egypt", when: "2015 – 2018",
       points: ["Supervisor: Prof. Mostafa-Sami M. Mostafa."] },
